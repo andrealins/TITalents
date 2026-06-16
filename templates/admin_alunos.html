@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Alunos Aprovados</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">A</div>
+    <div class="nav-title">Admin - Alunos Aprovados</div>
+</div>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>Alunos Aprovados</h1>
+        <p>Gerencie os alunos já aprovados no sistema.</p>
+    </div>
+
+    <a class="link" href="/admin">
+        Ver cadastros pendentes
+    </a>
+
+    <a class="link" href="/">
+        Voltar para o sistema
+    </a>
+
+    <a class="link" href="/logout">
+        Sair do Admin
+    </a>
+
+    <div class="grid">
+        {% for aluno in alunos %}
+
+            <div class="card">
+
+                <div class="avatar">
+                    {{ aluno[1][0] }}
+                </div>
+
+                <b>{{ aluno[1] }}</b>
+
+                <p>
+                    {{ aluno[6] }} • {{ aluno[5] }}
+                </p>
+
+                <span class="badge">
+                    Aprovado
+                </span>
+
+                <div class="actions">
+
+                    <a href="/perfil/{{ aluno[0] }}" class="btn-view">
+                        Ver Perfil
+                    </a>
+
+                    <a href="/editar/{{ aluno[0] }}" class="btn-edit">
+                        Editar
+                    </a>
+
+                    <a href="/excluir/{{ aluno[0] }}" class="btn-delete">
+                        Excluir
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

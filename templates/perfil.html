@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil do Aluno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">T</div>
+    <div class="nav-title">TiTalents</div>
+</div>
+
+<div class="container">
+
+    <div class="card">
+        <div class="avatar">{{ aluno[1][0] }}</div>
+
+        <h1>{{ aluno[1] }}</h1>
+
+        <p><b>RA:</b> {{ aluno[2] }}</p>
+        <p><b>Telefone:</b> {{ aluno[3] }}</p>
+        <p><b>Email:</b> {{ aluno[4] }}</p>
+        <p><b>Cidade:</b> {{ aluno[5] }}</p>
+        <p><b>Área:</b> {{ aluno[6] }}</p>
+        <p><b>Senioridade:</b> {{ aluno[7] }}</p>
+        <p><b>Modalidade:</b> {{ aluno[8] }}</p>
+        <p><b>LinkedIn:</b> {{ aluno[9] }}</p>
+        <p><b>Instagram:</b> {{ aluno[10] }}</p>
+
+        <p><b>Projetos:</b> {{ aluno[12] }}</p>
+
+        {% if aluno[11] %}
+            <p>
+                <b>Currículo:</b>
+                <a href="/uploads/{{ aluno[11] }}" target="_blank">Abrir currículo</a>
+            </p>
+        {% endif %}
+
+        {% if aluno[13] %}
+            <p>
+                <b>Arquivo do projeto:</b>
+                <a href="/uploads/{{ aluno[13] }}" target="_blank">Abrir arquivo</a>
+            </p>
+        {% endif %}
+
+        <br>
+
+        <a class="btn-view" href="/">Voltar</a>
+        <a class="btn-edit" href="/editar/{{ aluno[0] }}">Editar</a>
+    </div>
+
+</div>
+
+</body>
+</html>

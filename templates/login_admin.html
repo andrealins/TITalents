@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Administrativo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">A</div>
+    <div class="nav-title">Admin TiTalents</div>
+</div>
+
+<div class="container">
+
+    <div class="search-box">
+        <h1>Login Administrativo</h1>
+
+        {% if erro %}
+            <p style="color: red; font-weight: bold;">{{ erro }}</p>
+        {% endif %}
+
+        <form method="POST">
+            <input type="password" name="senha" placeholder="Digite a senha do administrador" required>
+            <button type="submit">Entrar</button>
+        </form>
+    </div>
+
+    <a class="link" href="/">Voltar para o sistema</a>
+
+</div>
+
+</body>
+</html>
