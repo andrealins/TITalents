@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Administrativo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">A</div>
+    <div class="nav-title">Painel Administrativo</div>
+</div>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>Cadastros Pendentes</h1>
+        <p>Área destinada à aprovação ou reprovação dos alunos cadastrados.</p>
+    </div>
+
+    <a class="link" href="/">Voltar para o sistema</a>
+
+    <div class="grid">
+        {% for aluno in alunos %}
+            <div class="card">
+                <div class="avatar">{{ aluno[1][0] }}</div>
+
+                <b>{{ aluno[1] }}</b>
+
+                <p>{{ aluno[6] }} • {{ aluno[5] }}</p>
+                <p><b>Email:</b> {{ aluno[4] }}</p>
+
+                <span class="badge">Pendente</span>
+
+                <div class="actions">
+                    <a href="/perfil/{{ aluno[0] }}" class="btn-view">Ver Perfil</a>
+                    <a href="/admin/aprovar/{{ aluno[0] }}" class="btn-view">Aprovar</a>
+                    <a href="/admin/reprovar/{{ aluno[0] }}" class="btn-delete">Reprovar</a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

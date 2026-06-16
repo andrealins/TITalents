@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>TiTalents</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">T</div>
+    <div class="nav-title">TiTalents</div>
+</div>
+
+<div class="container">
+
+    <div class="hero">
+        <h1>Banco de Talentos</h1>
+        <p>Conectando alunos da área de tecnologia a oportunidades profissionais.</p>
+    </div>
+
+    <div class="search-box">
+        <form action="/buscar">
+            <input type="text" name="area" placeholder="Buscar por área">
+            <input type="text" name="cidade" placeholder="Buscar por cidade">
+            <button type="submit">Buscar candidatos</button>
+        </form>
+    </div>
+
+    <a class="link" href="/cadastrar">+ Cadastrar novo aluno</a>
+
+    <div class="grid">
+        {% for aluno in alunos %}
+            <div class="card">
+                <div class="avatar">{{ aluno[1][0] }}</div>
+
+                <b>{{ aluno[1] }}</b>
+
+                <p>{{ aluno[6] }} • {{ aluno[5] }}</p>
+
+                <span class="badge">{{ aluno[7] }}</span>
+
+                <div class="actions">
+                     <a href="/perfil/{{ aluno[0] }}" class="btn-view">Ver Perfil</a>
+                 </div>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

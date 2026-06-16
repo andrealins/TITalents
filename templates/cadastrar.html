@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cadastrar Aluno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">TiTalents</div>
+
+<div class="container">
+    <h1>Cadastrar Aluno</h1>
+
+    <div class="search-box">
+        <form method="POST" enctype="multipart/form-data">
+
+            <input name="nome" placeholder="Nome" required>
+
+            <input name="ra" placeholder="RA">
+
+            <input name="telefone" placeholder="Telefone">
+
+            <input name="email" placeholder="Email" type="email" required>
+
+            <input name="cidade" placeholder="Cidade">
+
+            <input name="area" placeholder="Área">
+
+            <select name="senioridade" required>
+                <option value="">Selecione a senioridade</option>
+                <option value="Júnior">Júnior</option>
+                <option value="Pleno">Pleno</option>
+                <option value="Sênior">Sênior</option>
+            </select>
+
+            <select name="modalidade" required>
+                <option value="">Selecione a modalidade</option>
+                <option value="Home Office">Home Office</option>
+                <option value="Presencial">Presencial</option>
+                <option value="Híbrido">Híbrido</option>
+            </select>
+
+            <input name="linkedin" placeholder="LinkedIn">
+
+            <input name="instagram" placeholder="Instagram">
+
+            <label>Currículo</label>
+            <input type="file" name="curriculo">
+
+            <textarea
+                name="projetos"
+                placeholder="Descreva seus projetos (opcional)"
+                rows="5"
+            ></textarea>
+
+            <label>Arquivo ou imagem do projeto</label>
+            <input type="file" name="arquivo_projeto">
+
+            <button type="submit">
+                Cadastrar
+            </button>
+
+        </form>
+    </div>
+
+    <a class="link" href="/">
+        Voltar para lista
+    </a>
+</div>
+
+</body>
+</html>

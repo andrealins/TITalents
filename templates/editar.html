@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Aluno</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">T</div>
+    <div class="nav-title">TiTalents</div>
+</div>
+
+<div class="container">
+
+    <div class="search-box">
+
+        <h1>Editar Aluno</h1>
+
+        <form method="POST">
+
+            <input name="nome" value="{{ aluno[1] }}">
+            <input name="ra" value="{{ aluno[2] }}">
+            <input name="telefone" value="{{ aluno[3] }}">
+            <input name="email" value="{{ aluno[4] }}">
+            <input name="cidade" value="{{ aluno[5] }}">
+            <input name="area" value="{{ aluno[6] }}">
+
+            <select name="senioridade" required>
+                <option value="Júnior" {% if aluno[7] == "Júnior" %}selected{% endif %}>Júnior</option>
+                <option value="Pleno" {% if aluno[7] == "Pleno" %}selected{% endif %}>Pleno</option>
+                <option value="Sênior" {% if aluno[7] == "Sênior" %}selected{% endif %}>Sênior</option>
+            </select>
+
+            <select name="modalidade" required>
+                <option value="Home Office" {% if aluno[8] == "Home Office" %}selected{% endif %}>Home Office</option>
+                <option value="Presencial" {% if aluno[8] == "Presencial" %}selected{% endif %}>Presencial</option>
+                <option value="Híbrido" {% if aluno[8] == "Híbrido" %}selected{% endif %}>Híbrido</option>
+            </select>
+
+            <input name="linkedin" value="{{ aluno[9] }}">
+            <input name="instagram" value="{{ aluno[10] }}">
+
+            <label>Currículo atual</label>
+            <input name="curriculo" value="{{ aluno[11] }}">
+
+            <label>Projetos</label>
+            <textarea name="projetos" rows="5">{{ aluno[12] }}</textarea>
+
+            <label>Arquivo do projeto atual</label>
+            <input name="arquivo_projeto" value="{{ aluno[13] }}">
+
+            <button type="submit">
+                Salvar Alterações
+            </button>
+
+        </form>
+
+    </div>
+
+    <a class="link" href="/admin/alunos">Voltar para alunos aprovados</a>
+
+</div>
+
+</body>
+</html>
